@@ -34,7 +34,7 @@ const links = [
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Craig Allen — Developer Portfolio</title>
 		<meta name="description" content="Craig Allen's developer portfolio and resume." />
@@ -46,16 +46,18 @@ const links = [
 		/>
 	</head>
 	<body>
+		<a class="skip-link" href="#main">Skip to main content</a>
+
 		<header class="site-header">
 			<a class="logo" href="#top">CA</a>
-			<nav>
+			<nav aria-label="Primary">
 				{nav.map((item) => (
 					<a href={`#${item.toLowerCase()}`}>{item}</a>
 				))}
 			</nav>
 		</header>
 
-		<main>
+		<main id="main">
 			<section id="top" class="hero">
 				<p class="eyebrow">Hi, I'm</p>
 				<h1>Craig Allen</h1>
@@ -192,8 +194,33 @@ const links = [
 		transition: color 0.2s ease;
 	}
 
-	.site-header nav a:hover {
+	.site-header nav a:hover,
+	.site-header nav a:focus-visible {
 		color: var(--accent);
+	}
+
+	.skip-link {
+		position: absolute;
+		top: 0;
+		left: 1rem;
+		transform: translateY(-150%);
+		background: var(--bg-alt);
+		color: var(--text);
+		padding: 0.75rem 1.25rem;
+		border-radius: 0 0 0.5rem 0.5rem;
+		z-index: 100;
+		text-decoration: none;
+		font-weight: 600;
+		transition: transform 0.2s ease;
+	}
+
+	.skip-link:focus {
+		transform: translateY(0);
+	}
+
+	a:focus-visible {
+		outline: 2px solid var(--accent-3);
+		outline-offset: 3px;
 	}
 
 	main {
@@ -204,6 +231,7 @@ const links = [
 		max-width: 960px;
 		margin: clamp(4rem, 9vw, 7rem) auto 0;
 		padding: 0;
+		scroll-margin-top: 5.5rem;
 	}
 
 	.contact {
@@ -399,5 +427,18 @@ const links = [
 		padding: 2rem;
 		color: var(--text-dim);
 		font-size: 0.85rem;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:global(html) {
+			scroll-behavior: auto;
+		}
+
+		:global(*) {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
+			scroll-behavior: auto !important;
+		}
 	}
 </style>
