@@ -1,3 +1,11 @@
+## Project
+
+Craig Allen's single-page developer portfolio, built with [Astro](https://astro.build).
+The entire site — markup, content, and styles — lives in `src/pages/index.astro`;
+there are no other pages, components, or content collections yet.
+
+Requires Node.js >=22.12.0 (see `engines` in `package.json`).
+
 ## Development
 
 When starting the dev server, use background mode:
