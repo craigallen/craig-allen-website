@@ -1,0 +1,403 @@
+---
+const nav = ["About", "Projects", "Contact"];
+
+const projects = [
+	{
+		name: "Project One",
+		description: "A short description of this project goes here — what it does and what you built it with.",
+		tags: ["TypeScript", "React"],
+		href: "#",
+	},
+	{
+		name: "Project Two",
+		description: "A short description of this project goes here — what it does and what you built it with.",
+		tags: ["Node.js", "Postgres"],
+		href: "#",
+	},
+	{
+		name: "Project Three",
+		description: "A short description of this project goes here — what it does and what you built it with.",
+		tags: ["Astro", "CSS"],
+		href: "#",
+	},
+];
+
+const links = [
+	{ label: "Email", href: "mailto:craig@openwavesdesign.com" },
+	{ label: "GitHub", href: "#" },
+	{ label: "LinkedIn", href: "#" },
+	{ label: "Resume", href: "#" },
+];
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Craig Allen — Developer Portfolio</title>
+		<meta name="description" content="Craig Allen's developer portfolio and resume." />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Unbounded:wght@600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+	</head>
+	<body>
+		<header class="site-header">
+			<a class="logo" href="#top">CA</a>
+			<nav>
+				{nav.map((item) => (
+					<a href={`#${item.toLowerCase()}`}>{item}</a>
+				))}
+			</nav>
+		</header>
+
+		<main>
+			<section id="top" class="hero">
+				<p class="eyebrow">Hi, I'm</p>
+				<h1>Craig Allen</h1>
+				<p class="title">Software Developer</p>
+				<p class="tagline">
+					I build fast, thoughtful web products — placeholder tagline, swap in your own pitch here.
+				</p>
+				<div class="hero-actions">
+					<a class="btn btn-primary" href="#projects">See my work</a>
+					<a class="btn btn-ghost" href="#contact">Get in touch</a>
+				</div>
+			</section>
+
+			<section id="about" class="about">
+				<h2>About</h2>
+				<p>
+					Placeholder bio — a couple of sentences about who you are, what you work on, and what
+					you're into. This is easy to edit later in
+					<code>src/pages/index.astro</code>.
+				</p>
+			</section>
+
+			<section id="projects" class="projects">
+				<h2>Projects</h2>
+				<div class="project-grid">
+					{projects.map((project) => (
+						<a class="project-card" href={project.href}>
+							<h3>{project.name}</h3>
+							<p>{project.description}</p>
+							<div class="tags">
+								{project.tags.map((tag) => (
+									<span class="tag">{tag}</span>
+								))}
+							</div>
+						</a>
+					))}
+				</div>
+			</section>
+
+			<section id="contact" class="contact">
+				<h2>Contact</h2>
+				<p>Want to work together, or just say hi?</p>
+				<div class="link-grid">
+					{links.map((link, i) => (
+						<a class={i === 0 ? "link-pill link-pill-primary" : "link-pill"} href={link.href}>{link.label}</a>
+					))}
+				</div>
+			</section>
+		</main>
+
+		<footer>
+			<p>&copy; {new Date().getFullYear()} Craig Allen</p>
+		</footer>
+	</body>
+</html>
+
+<style>
+	:root {
+		--bg: #12071f;
+		--bg-alt: #1c0e2e;
+		--accent: #ff5ec4;
+		--accent-2: #7c5cff;
+		--accent-3: #ffd23f;
+		--text: #f5f0ff;
+		--text-dim: #c6b8e0;
+		--font-display: "Unbounded", "Space Grotesk", system-ui, sans-serif;
+	}
+
+	:global(*) {
+		box-sizing: border-box;
+	}
+
+	:global(html) {
+		scroll-behavior: smooth;
+	}
+
+	:global(body) {
+		margin: 0;
+		font-family: "Space Grotesk", "Inter", system-ui, -apple-system, sans-serif;
+		background:
+			radial-gradient(circle at 20% -10%, var(--bg-alt), transparent 55%),
+			radial-gradient(circle at 90% 30%, rgba(124, 92, 255, 0.16), transparent 45%),
+			radial-gradient(circle at 10% 80%, rgba(255, 94, 196, 0.1), transparent 50%),
+			var(--bg);
+		background-attachment: fixed;
+		color: var(--text);
+		min-height: 100vh;
+		position: relative;
+	}
+
+	:global(body::before) {
+		content: "";
+		position: fixed;
+		inset: 0;
+		pointer-events: none;
+		opacity: 0.035;
+		mix-blend-mode: overlay;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	}
+
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 10;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 1.25rem clamp(1.5rem, 5vw, 4rem);
+		backdrop-filter: blur(8px);
+		background: rgba(18, 7, 31, 0.65);
+	}
+
+	.logo {
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 1.25rem;
+		color: var(--text);
+		text-decoration: none;
+		background: linear-gradient(135deg, var(--accent), var(--accent-2));
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	.site-header nav {
+		display: flex;
+		gap: clamp(1rem, 3vw, 2rem);
+	}
+
+	.site-header nav a {
+		color: var(--text-dim);
+		text-decoration: none;
+		font-weight: 500;
+		transition: color 0.2s ease;
+	}
+
+	.site-header nav a:hover {
+		color: var(--accent);
+	}
+
+	main {
+		padding: 0 clamp(1.5rem, 5vw, 4rem);
+	}
+
+	section {
+		max-width: 960px;
+		margin: clamp(4rem, 9vw, 7rem) auto 0;
+		padding: 0;
+	}
+
+	.contact {
+		padding-bottom: clamp(3rem, 8vw, 5rem);
+	}
+
+	.hero {
+		text-align: left;
+		margin-top: 0;
+		padding-top: clamp(3rem, 10vw, 6rem);
+	}
+
+	.eyebrow {
+		text-transform: uppercase;
+		letter-spacing: 0.2em;
+		color: var(--accent-3);
+		font-weight: 600;
+		font-size: 0.85rem;
+		margin: 0 0 0.5rem;
+	}
+
+	.hero h1 {
+		font-family: var(--font-display);
+		font-size: clamp(2.5rem, 7.5vw, 4.5rem);
+		line-height: 1.1;
+		margin: 0;
+		background: linear-gradient(135deg, var(--accent), var(--accent-2) 60%, var(--accent-3));
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	.title {
+		font-size: clamp(1.25rem, 3vw, 1.75rem);
+		font-weight: 600;
+		color: var(--text);
+		margin: 0.5rem 0 1rem;
+	}
+
+	.tagline {
+		max-width: 40ch;
+		color: var(--text-dim);
+		font-size: 1.1rem;
+		line-height: 1.6;
+	}
+
+	.hero-actions {
+		display: flex;
+		gap: 1rem;
+		margin-top: 2rem;
+		flex-wrap: wrap;
+	}
+
+	.btn {
+		display: inline-block;
+		padding: 0.85rem 1.75rem;
+		border-radius: 999px;
+		font-weight: 600;
+		text-decoration: none;
+		transition: transform 0.15s ease, box-shadow 0.15s ease;
+	}
+
+	.btn:hover {
+		transform: translateY(-2px);
+	}
+
+	.btn-primary {
+		background: linear-gradient(135deg, var(--accent), var(--accent-2));
+		color: #14061f;
+		box-shadow: 0 8px 24px -8px rgba(255, 94, 196, 0.6);
+	}
+
+	.btn-ghost {
+		border: 2px solid var(--accent-2);
+		color: var(--text);
+	}
+
+	h2 {
+		font-family: var(--font-display);
+		font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+		margin: 0 0 1.5rem;
+		color: var(--text);
+	}
+
+	.about p {
+		color: var(--text-dim);
+		font-size: 1.1rem;
+		line-height: 1.7;
+		max-width: 65ch;
+	}
+
+	.about code {
+		background: rgba(124, 92, 255, 0.2);
+		color: var(--accent-3);
+		padding: 0.15em 0.4em;
+		border-radius: 0.3em;
+		font-size: 0.9em;
+	}
+
+	.project-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+		gap: 1.5rem;
+	}
+
+	.project-card {
+		display: block;
+		text-decoration: none;
+		color: var(--text);
+		background: rgba(124, 92, 255, 0.08);
+		border: 1px solid rgba(124, 92, 255, 0.25);
+		border-radius: 1rem;
+		padding: 1.5rem;
+		transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+	}
+
+	.project-card:hover {
+		transform: translateY(-4px);
+		border-color: var(--accent);
+		background: rgba(255, 94, 196, 0.08);
+	}
+
+	.project-card h3 {
+		font-family: var(--font-display);
+		margin: 0 0 0.5rem;
+		font-size: 1.05rem;
+	}
+
+	.project-card p {
+		color: var(--text-dim);
+		font-size: 0.95rem;
+		line-height: 1.6;
+		margin: 0 0 1rem;
+	}
+
+	.tags {
+		display: flex;
+		gap: 0.5rem;
+		flex-wrap: wrap;
+	}
+
+	.tag {
+		font-size: 0.75rem;
+		font-weight: 600;
+		padding: 0.25rem 0.6rem;
+		border-radius: 999px;
+		background: rgba(255, 210, 63, 0.15);
+		color: var(--accent-3);
+	}
+
+	.contact p {
+		color: var(--text-dim);
+		font-size: 1.1rem;
+	}
+
+	.link-grid {
+		display: flex;
+		gap: 1rem;
+		flex-wrap: wrap;
+		margin-top: 1.5rem;
+	}
+
+	.link-pill {
+		text-decoration: none;
+		color: var(--text);
+		border: 1px solid rgba(124, 92, 255, 0.4);
+		padding: 0.6rem 1.4rem;
+		border-radius: 999px;
+		font-weight: 600;
+		transition: background 0.15s ease, border-color 0.15s ease;
+	}
+
+	.link-pill:hover {
+		background: rgba(255, 94, 196, 0.12);
+		border-color: var(--accent);
+	}
+
+	.link-pill-primary {
+		border: none;
+		background: linear-gradient(135deg, var(--accent), var(--accent-2));
+		color: #14061f;
+		box-shadow: 0 8px 24px -8px rgba(255, 94, 196, 0.6);
+	}
+
+	.link-pill-primary:hover {
+		background: linear-gradient(135deg, var(--accent), var(--accent-2));
+		border-color: transparent;
+		transform: translateY(-2px);
+	}
+
+	footer {
+		text-align: center;
+		padding: 2rem;
+		color: var(--text-dim);
+		font-size: 0.85rem;
+	}
+</style>
